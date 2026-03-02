@@ -1,10 +1,20 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-    siteUrl: 'https://cuet-frontend.vercel.app/', // 🔁 Replace with your deployed domain
-    generateRobotsTxt: true, // ✅ Also generates robots.txt for you
-    changefreq: 'weekly',
-    priority: 0.7,
-    sitemapSize: 5000,
-    exclude: ['/admin'], // optional, exclude pages like admin or draft
-  };
-  
+    siteUrl: "https://cuet-frontend.vercel.app",
+    generateRobotsTxt: true,
+    changefreq: "daily",
+    // Homepage gets highest priority; other pages inherit 0.7
+    transform: async (config, path) => ({
+        loc: path,
+        changefreq: path === "/" ? "daily" : config.changefreq,
+        priority: path === "/" ? 1.0 : 0.7,
+        lastmod: new Date().toISOString(),
+    }),
+    robotsTxtOptions: {
+        policies: [
+            { userAgent: "*", allow: "/" },
+            { userAgent: "Googlebot", allow: "/" },
+        ],
+        additionalSitemaps: [],
+    },
+};

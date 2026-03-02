@@ -44,38 +44,38 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.003 264);
+  --foreground: oklch(0.13 0.028 264);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.13 0.028 264);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.13 0.028 264);
+  --primary: oklch(0.511 0.233 264.376);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.96 0.01 264);
+  --secondary-foreground: oklch(0.13 0.028 264);
+  --muted: oklch(0.96 0.008 264);
+  --muted-foreground: oklch(0.52 0.022 264);
+  --accent: oklch(0.94 0.02 264);
+  --accent-foreground: oklch(0.511 0.233 264.376);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.91 0.006 264);
+  --input: oklch(0.91 0.006 264);
+  --ring: oklch(0.511 0.233 264.376);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.13 0.028 264);
+  --sidebar-primary: oklch(0.511 0.233 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.94 0.02 264);
+  --sidebar-accent-foreground: oklch(0.511 0.233 264.376);
+  --sidebar-border: oklch(0.91 0.006 264);
+  --sidebar-ring: oklch(0.511 0.233 264.376);
 }
 
 .dark {
@@ -118,5 +118,95 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@media print {
+  /* ── Page setup ──────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+
+  /* ── Color preservation ──────────────────────────── */
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: white !important;
+    color: black !important;
+    /* Remove any height constraints so content flows naturally */
+    height: auto !important;
+    min-height: unset !important;
+  }
+
+  /* ── Strip effects that don't transfer to paper ──── */
+  * {
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    /* Kill CSS transitions/animations */
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+
+  /* ── Kill gradient / min-h-screen on wrapper ─────── */
+  div[style*="linear-gradient"],
+  div[style*="gradient"] {
+    background: white !important;
+  }
+  .min-h-screen {
+    min-height: unset !important;
+  }
+
+  /* ── Fix Framer Motion inline styles ─────────────── */
+  /* Framer Motion writes opacity and translateY as inline styles.
+     Without this, elements mid-animation appear faded or shifted
+     on the printed page. */
+  div[style*="opacity"] {
+    opacity: 1 !important;
+  }
+  /* Reset Y-axis slide-in transforms; translateX on progress bars
+     is unaffected because this selector won't match translateX. */
+  div[style*="translateY"] {
+    transform: none !important;
+  }
+
+  /* ── Remove screen-only spacing from layout ──────── */
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* Neutralize the space-y-6 wrapper margin above the results */
+  .space-y-6 > * {
+    margin-top: 0 !important;
+  }
+  .space-y-4 > * {
+    margin-top: 0.75rem !important;
+  }
+  .space-y-5 > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  /* ── Cards ───────────────────────────────────────── */
+  [data-slot="card"] {
+    border: 1px solid #e2e8f0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ── Progress bars ───────────────────────────────── */
+  [data-slot="progress"] {
+    background-color: #e5e7eb !important;
+  }
+  [data-slot="progress-indicator"] {
+    background-color: oklch(0.511 0.233 264.376) !important;
+  }
+
+  /* ── Subject card grid: 3 columns on A4 ─────────── */
+  .print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.75rem !important;
   }
 }

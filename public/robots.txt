@@ -2,8 +2,12 @@
 User-agent: *
 Allow: /
 
+# Googlebot
+User-agent: Googlebot
+Allow: /
+
 # Host
-Host: https://cuet-frontend.vercel.app/
+Host: https://cuet-frontend.vercel.app
 
 # Sitemaps
 Sitemap: https://cuet-frontend.vercel.app/sitemap.xml
